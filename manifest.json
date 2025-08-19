@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Swagger Sidebar",
+  "version": "1.0.0",
+  "description": "Renders Swagger/OpenAPI files in a sidebar when viewing GitHub repositories",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*/*"],
+      "js": ["libs/js-yaml.min.js", "content.js"],
+      "css": ["sidebar.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GitHub Swagger Sidebar"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar.html", "swagger-ui/*", "libs/*"],
+      "matches": ["https://github.com/*"]
+    }
+  ]
+}

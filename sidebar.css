@@ -1,0 +1,583 @@
+/* Floating button styles */
+.swagger-floating-btn {
+  position: fixed !important;
+  top: 80px !important;
+  right: 20px !important;
+  z-index: 99999 !important;
+  background: #0969da !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.swagger-floating-btn:hover {
+  background: #0850c7 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.swagger-floating-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Sidebar styles */
+.swagger-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 600px;
+  height: 100vh;
+  background: white;
+  border-left: 1px solid #d1d9e0;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.swagger-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #d1d9e0;
+  background: #f6f8fa;
+}
+
+.swagger-sidebar-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.swagger-close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #656d76;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.swagger-close-btn:hover {
+  background: #d1d9e0;
+  color: #1f2328;
+}
+
+.swagger-sidebar-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.swagger-file-list {
+  padding: 16px 20px;
+  border-bottom: 1px solid #d1d9e0;
+  background: #f6f8fa;
+}
+
+.swagger-file-list h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.swagger-file-item {
+  margin-bottom: 8px;
+}
+
+.swagger-file-btn {
+  background: white;
+  border: 1px solid #d1d9e0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  color: #1f2328;
+  transition: all 0.15s ease;
+}
+
+.swagger-file-btn:hover {
+  background: #f6f8fa;
+  border-color: #0969da;
+}
+
+.swagger-ui-container {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+}
+
+.swagger-placeholder {
+  text-align: center;
+  color: #656d76;
+  font-size: 14px;
+  padding: 40px 20px;
+}
+
+.swagger-loading {
+  text-align: center;
+  color: #656d76;
+  font-size: 14px;
+  padding: 40px 20px;
+}
+
+.swagger-error {
+  background: #fff8f0;
+  border: 1px solid #f1c40f;
+  border-radius: 6px;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.swagger-error h4 {
+  margin: 0 0 8px 0;
+  color: #b7472a;
+  font-size: 14px;
+}
+
+.swagger-error p {
+  margin: 0 0 8px 0;
+  color: #656d76;
+  font-size: 13px;
+}
+
+.swagger-error a {
+  color: #0969da;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.swagger-error a:hover {
+  text-decoration: underline;
+}
+
+.swagger-error details {
+  margin-top: 12px;
+}
+
+.swagger-error summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #1f2328;
+  margin-bottom: 8px;
+}
+
+.swagger-error details p {
+  margin: 4px 0;
+  padding-left: 16px;
+  font-size: 12px;
+}
+
+/* Debug information display styles */
+.swagger-debug {
+  background: #f6f8fa;
+  border: 1px solid #d1d9e0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.swagger-debug h5 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.swagger-debug p {
+  margin: 4px 0;
+  color: #656d76;
+  word-break: break-all;
+}
+
+/* Swagger spec viewer styles */
+.swagger-spec-viewer {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.swagger-info {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d1d9e0;
+}
+
+.swagger-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.swagger-info p {
+  margin: 0 0 8px 0;
+  color: #656d76;
+}
+
+.swagger-version {
+  font-size: 12px;
+  color: #656d76;
+  background: #f6f8fa;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.swagger-badges {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+
+.swagger-spec-type {
+  background: #0969da;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.swagger-stats {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.swagger-stat {
+  font-size: 12px;
+  color: #656d76;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.swagger-paths h4 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.swagger-method {
+  margin-bottom: 12px;
+  border: 1px solid #d1d9e0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.swagger-method-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f6f8fa;
+  border-bottom: 1px solid #d1d9e0;
+}
+
+.swagger-http-method {
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin-right: 12px;
+  min-width: 60px;
+  text-align: center;
+}
+
+.swagger-method-get .swagger-http-method {
+  background: #0969da;
+  color: white;
+}
+
+.swagger-method-post .swagger-http-method {
+  background: #1a7f37;
+  color: white;
+}
+
+.swagger-method-put .swagger-http-method {
+  background: #9a6700;
+  color: white;
+}
+
+.swagger-method-delete .swagger-http-method {
+  background: #d1242f;
+  color: white;
+}
+
+.swagger-method-patch .swagger-http-method {
+  background: #8250df;
+  color: white;
+}
+
+.swagger-path {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  color: #1f2328;
+  font-weight: 500;
+}
+
+.swagger-method-details {
+  padding: 12px 16px;
+}
+
+.swagger-summary {
+  font-weight: 500;
+  color: #1f2328;
+  margin-bottom: 4px;
+}
+
+.swagger-description {
+  color: #656d76;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Sections */
+.swagger-sections {
+  margin-top: 20px;
+}
+
+.swagger-section {
+  margin-bottom: 16px;
+  border: 1px solid #d1d9e0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.swagger-section-header {
+  background: #f6f8fa;
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.swagger-section-header:hover {
+  background: #e1e4e8;
+}
+
+.swagger-section-header h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.swagger-section-toggle {
+  font-size: 12px;
+  color: #656d76;
+  transition: transform 0.2s ease;
+}
+
+.swagger-section.collapsed .swagger-section-toggle {
+  transform: rotate(-90deg);
+}
+
+.swagger-section.collapsed .swagger-section-content {
+  display: none;
+}
+
+.swagger-section-content {
+  padding: 16px;
+}
+
+/* Schema/Data Model styles */
+.swagger-schema {
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  background: white;
+}
+
+.swagger-schema-header {
+  background: #f8f9fa;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  border-bottom: 1px solid #e1e4e8;
+  transition: background-color 0.2s ease;
+}
+
+.swagger-schema-header:hover {
+  background: #e9ecef;
+}
+
+.swagger-schema-name {
+  font-weight: 600;
+  color: #0969da;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+}
+
+.swagger-schema-type {
+  background: #e1e4e8;
+  color: #656d76;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.swagger-expand-icon {
+  margin-left: auto;
+  font-size: 10px;
+  color: #656d76;
+  transition: transform 0.2s ease;
+}
+
+.swagger-schema:not(.expanded) .swagger-schema-content {
+  display: none;
+}
+
+.swagger-schema.expanded .swagger-expand-icon {
+  transform: rotate(180deg);
+}
+
+.swagger-schema-content {
+  padding: 12px;
+}
+
+.swagger-schema-description {
+  margin: 0 0 12px 0;
+  color: #656d76;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.swagger-properties {
+  border-left: 2px solid #f1f3f4;
+  padding-left: 12px;
+}
+
+.swagger-property {
+  margin-bottom: 8px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  border-left: 3px solid #e1e4e8;
+}
+
+.swagger-property.required {
+  border-left-color: #d73a49;
+}
+
+.swagger-property-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.swagger-property-name {
+  font-weight: 600;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  color: #1f2328;
+}
+
+.swagger-property-type {
+  background: #e1e4e8;
+  color: #656d76;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.swagger-required {
+  color: #d73a49;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.swagger-property-description {
+  font-size: 12px;
+  color: #656d76;
+  margin-bottom: 4px;
+}
+
+.swagger-property-example {
+  font-size: 11px;
+  color: #0969da;
+}
+
+.swagger-property-example code {
+  background: #f6f8fa;
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+.swagger-property-enum {
+  font-size: 11px;
+  color: #8250df;
+  font-style: italic;
+}
+
+.swagger-array-info,
+.swagger-composition,
+.swagger-enum {
+  padding: 8px;
+  background: #f1f3f4;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #656d76;
+  font-style: italic;
+}
+
+.swagger-no-schemas {
+  color: #656d76;
+  font-style: italic;
+  margin: 16px 0;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .swagger-sidebar {
+    width: 100%;
+    right: 0;
+  }
+  
+  .swagger-floating-btn {
+    right: 10px;
+    top: 80px;
+  }
+}
