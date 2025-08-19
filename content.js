@@ -7,8 +7,6 @@ class SwaggerSidebar {
   }
 
   init() {
-    this.detectSwaggerFiles();
-    this.observePageChanges();
     this.setupMessageListener();
   }
 
@@ -17,9 +15,6 @@ class SwaggerSidebar {
       switch (request.action) {
         case 'toggleSidebar':
           this.toggleSidebar();
-          break;
-        case 'refreshDetection':
-          this.detectSwaggerFiles();
           break;
         case 'checkSwaggerFiles':
           const files = this.findSwaggerFiles();
@@ -30,26 +25,6 @@ class SwaggerSidebar {
           break;
       }
     });
-  }
-
-  detectSwaggerFiles() {
-    // Always show button (non-floating, integrated into GitHub UI)
-    this.showSwaggerButton();
-  }
-
-  isOnRepositoryPage() {
-    // Check if we're on a GitHub repository page
-    const path = window.location.pathname;
-    const pathParts = path.split('/').filter(part => part.length > 0);
-    
-    // Should have at least 2 parts: owner/repo
-    if (pathParts.length < 2) return false;
-    
-    // Skip if we're on github.com's main pages (settings, notifications, etc.)
-    const skipPages = ['settings', 'notifications', 'marketplace', 'explore', 'sponsors'];
-    if (skipPages.includes(pathParts[0])) return false;
-    
-    return true;
   }
 
   findSwaggerFiles() {
@@ -203,57 +178,6 @@ class SwaggerSidebar {
     
     console.log('Converted URL:', githubUrl, '->', rawUrl);
     return rawUrl;
-  }
-
-  showSwaggerButton() {
-    // Only show button on repository pages
-    if (!this.isOnRepositoryPage()) {
-      return;
-    }
-
-    // Remove existing button
-    const existingButton = document.getElementById('swagger-sidebar-btn');
-    if (existingButton) {
-      existingButton.remove();
-    }
-
-    // Find GitHub's header actions area to integrate the button
-    const headerActions = document.querySelector('[data-testid="repository-header-actions"]') ||
-                         document.querySelector('.js-repository-actions') ||
-                         document.querySelector('.pagehead-actions') ||
-                         document.querySelector('.file-navigation .d-flex') ||
-                         document.querySelector('.Box-header .d-flex');
-
-    if (!headerActions) {
-      console.log('Could not find GitHub header actions area, will try again later');
-      // Retry after a short delay for SPA navigation
-      setTimeout(() => this.showSwaggerButton(), 2000);
-      return;
-    }
-
-    // Create integrated button
-    const button = document.createElement('button');
-    button.id = 'swagger-sidebar-btn';
-    button.className = 'btn btn-sm';
-    button.style.marginLeft = '8px';
-    
-    button.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px;">
-        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-      </svg>
-      Swagger
-    `;
-    button.title = 'Open Swagger/OpenAPI Documentation Viewer';
-    
-    button.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      this.toggleSidebar();
-    });
-
-    // Insert the button into GitHub's header
-    headerActions.appendChild(button);
-    console.log('Swagger button added to GitHub header');
   }
 
   toggleSidebar() {
@@ -916,20 +840,6 @@ class SwaggerSidebar {
           icon.textContent = schema.classList.contains('expanded') ? '▲' : '▼';
         }
       });
-    });
-  }
-
-  observePageChanges() {
-    // Observer for SPA navigation in GitHub
-    const observer = new MutationObserver(() => {
-      setTimeout(() => {
-        this.detectSwaggerFiles();
-      }, 1000);
-    });
-
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
     });
   }
 }

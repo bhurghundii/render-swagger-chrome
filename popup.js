@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const statusElement = document.getElementById('status');
   const statusText = document.getElementById('status-text');
   const toggleSidebarBtn = document.getElementById('toggle-sidebar');
-  const refreshDetectionBtn = document.getElementById('refresh-detection');
   const helpLink = document.getElementById('help-link');
 
   // Check current tab status
@@ -11,7 +10,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Event listeners
   toggleSidebarBtn.addEventListener('click', toggleSidebar);
-  refreshDetectionBtn.addEventListener('click', refreshDetection);
   helpLink.addEventListener('click', openHelp);
 
   async function checkCurrentTab() {
@@ -26,7 +24,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!tab.url?.includes('github.com')) {
         updateStatus('Not on GitHub', false);
         toggleSidebarBtn.disabled = true;
-        refreshDetectionBtn.disabled = true;
         return;
       }
 
@@ -35,13 +32,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!isRepoPage) {
         updateStatus('Navigate to a repository', false);
         toggleSidebarBtn.disabled = true;
-        refreshDetectionBtn.disabled = true;
         return;
       }
 
       updateStatus('Ready on GitHub repository', true);
       toggleSidebarBtn.disabled = false;
-      refreshDetectionBtn.disabled = false;
 
       // Check for swagger files
       chrome.tabs.sendMessage(tab.id, { action: 'checkSwaggerFiles' })
@@ -77,21 +72,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     } catch (error) {
       console.error('Error toggling sidebar:', error);
-    }
-  }
-
-  async function refreshDetection() {
-    try {
-      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (tab && tab.url?.includes('github.com')) {
-        chrome.tabs.sendMessage(tab.id, { action: 'refreshDetection' });
-        
-        // Update status
-        updateStatus('Refreshing...', true);
-        setTimeout(checkCurrentTab, 1000);
-      }
-    } catch (error) {
-      console.error('Error refreshing detection:', error);
     }
   }
 
