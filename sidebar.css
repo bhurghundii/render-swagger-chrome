@@ -1,34 +1,28 @@
-/* Floating button styles */
-.swagger-floating-btn {
-  position: fixed !important;
-  top: 80px !important;
-  right: 20px !important;
-  z-index: 99999 !important;
+/* Integrated button styles */
+#swagger-sidebar-btn {
   background: #0969da !important;
   color: white !important;
-  border: none !important;
-  border-radius: 8px !important;
-  padding: 12px 16px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
+  border: 1px solid #0969da !important;
+  border-radius: 6px !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
   cursor: pointer !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
   transition: all 0.2s ease !important;
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
-  gap: 6px !important;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  gap: 4px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif !important;
 }
 
-.swagger-floating-btn:hover {
+#swagger-sidebar-btn:hover {
   background: #0850c7 !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+  border-color: #0850c7 !important;
 }
 
-.swagger-floating-btn svg {
-  width: 16px;
-  height: 16px;
+#swagger-sidebar-btn svg {
+  width: 14px !important;
+  height: 14px !important;
 }
 
 /* Sidebar styles */
@@ -123,6 +117,62 @@
 .swagger-file-btn:hover {
   background: #f6f8fa;
   border-color: #0969da;
+}
+
+/* No files found message styles */
+.swagger-no-files {
+  background: #f6f8fa;
+  border: 1px solid #d1d9e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.swagger-no-files-message h4 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.swagger-no-files-message p {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #656d76;
+  line-height: 1.5;
+}
+
+.swagger-no-files-message ul {
+  margin: 12px 0 16px 20px;
+  padding: 0;
+}
+
+.swagger-no-files-message li {
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #656d76;
+}
+
+.swagger-no-files-message code {
+  background: #fff8f0;
+  border: 1px solid #f1c40f;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: #b7472a;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+.swagger-example-btn {
+  background: #28a745 !important;
+  border-color: #28a745 !important;
+  color: white !important;
+  font-weight: 500;
+}
+
+.swagger-example-btn:hover {
+  background: #218838 !important;
+  border-color: #218838 !important;
 }
 
 .swagger-ui-container {

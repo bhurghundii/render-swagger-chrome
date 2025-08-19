@@ -38,10 +38,3 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     });
   }
 });
-
-// Storage management for user preferences
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync') {
-    console.log('Settings changed:', changes);
-  }
-});

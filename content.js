@@ -3,37 +3,20 @@ class SwaggerSidebar {
   constructor() {
     this.sidebarVisible = false;
     this.currentSwaggerUrl = null;
-    this.settings = {
-      autoDetect: true,
-      showButton: true
-    };
     this.init();
   }
 
   init() {
-    this.loadSettings();
     this.detectSwaggerFiles();
     this.observePageChanges();
     this.setupMessageListener();
-  }
-
-  async loadSettings() {
-    try {
-      const settings = await chrome.storage.sync.get({
-        autoDetect: true,
-        showButton: true
-      });
-      this.settings = settings;
-    } catch (error) {
-      console.error('Error loading settings:', error);
-    }
   }
 
   setupMessageListener() {
     chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       switch (request.action) {
         case 'toggleSidebar':
-          this.toggleSidebar(this.findSwaggerFiles());
+          this.toggleSidebar();
           break;
         case 'refreshDetection':
           this.detectSwaggerFiles();
@@ -45,33 +28,28 @@ class SwaggerSidebar {
             fileCount: files.length
           });
           break;
-        case 'settingsChanged':
-          this.settings = request.settings;
-          this.updateButtonVisibility();
-          break;
       }
     });
   }
 
-  updateButtonVisibility() {
-    const button = document.getElementById('swagger-sidebar-btn');
-    if (button) {
-      button.style.display = this.settings.showButton ? 'flex' : 'none';
-    }
+  detectSwaggerFiles() {
+    // Always show button (non-floating, integrated into GitHub UI)
+    this.showSwaggerButton();
   }
 
-  detectSwaggerFiles() {
-    // Always show button for testing
-    this.showSwaggerButton([]);
+  isOnRepositoryPage() {
+    // Check if we're on a GitHub repository page
+    const path = window.location.pathname;
+    const pathParts = path.split('/').filter(part => part.length > 0);
     
-    if (!this.settings.autoDetect) return;
+    // Should have at least 2 parts: owner/repo
+    if (pathParts.length < 2) return false;
     
-    // Look for Swagger/OpenAPI files in the repository
-    const swaggerFiles = this.findSwaggerFiles();
+    // Skip if we're on github.com's main pages (settings, notifications, etc.)
+    const skipPages = ['settings', 'notifications', 'marketplace', 'explore', 'sponsors'];
+    if (skipPages.includes(pathParts[0])) return false;
     
-    if (swaggerFiles.length > 0) {
-      this.showSwaggerButton(swaggerFiles);
-    }
+    return true;
   }
 
   findSwaggerFiles() {
@@ -227,45 +205,65 @@ class SwaggerSidebar {
     return rawUrl;
   }
 
-  showSwaggerButton(swaggerFiles) {
+  showSwaggerButton() {
+    // Only show button on repository pages
+    if (!this.isOnRepositoryPage()) {
+      return;
+    }
+
     // Remove existing button
     const existingButton = document.getElementById('swagger-sidebar-btn');
     if (existingButton) {
       existingButton.remove();
     }
 
-    // Create floating button
+    // Find GitHub's header actions area to integrate the button
+    const headerActions = document.querySelector('[data-testid="repository-header-actions"]') ||
+                         document.querySelector('.js-repository-actions') ||
+                         document.querySelector('.pagehead-actions') ||
+                         document.querySelector('.file-navigation .d-flex') ||
+                         document.querySelector('.Box-header .d-flex');
+
+    if (!headerActions) {
+      console.log('Could not find GitHub header actions area, will try again later');
+      // Retry after a short delay for SPA navigation
+      setTimeout(() => this.showSwaggerButton(), 2000);
+      return;
+    }
+
+    // Create integrated button
     const button = document.createElement('button');
     button.id = 'swagger-sidebar-btn';
-    button.className = 'swagger-floating-btn';
+    button.className = 'btn btn-sm';
+    button.style.marginLeft = '8px';
     
-    const fileCount = swaggerFiles.length;
     button.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px;">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
       </svg>
-      ${fileCount > 0 ? `Swagger (${fileCount})` : 'Swagger (Debug)'}
+      Swagger
     `;
-    button.title = fileCount > 0 ? 'View Swagger Documentation' : 'Debug Swagger Detection';
+    button.title = 'Open Swagger/OpenAPI Documentation Viewer';
     
     button.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      console.log('Button clicked, files:', swaggerFiles);
-      this.toggleSidebar(swaggerFiles);
+      this.toggleSidebar();
     });
 
-    // Always append to body with fixed positioning for visibility
-    document.body.appendChild(button);
-    console.log('Swagger button created and added to page');
+    // Insert the button into GitHub's header
+    headerActions.appendChild(button);
+    console.log('Swagger button added to GitHub header');
   }
 
-  toggleSidebar(swaggerFiles) {
-    console.log('Toggle sidebar called, visible:', this.sidebarVisible, 'files:', swaggerFiles);
+  toggleSidebar() {
+    console.log('Toggle sidebar called, visible:', this.sidebarVisible);
     
     if (this.sidebarVisible) {
       this.hideSidebar();
     } else {
+      // Always show sidebar and detect files when opening
+      const swaggerFiles = this.findSwaggerFiles();
       this.showSidebar(swaggerFiles);
     }
   }
@@ -293,16 +291,23 @@ class SwaggerSidebar {
           </div>
         `).join('')
       : `
-          <div class="swagger-file-item">
-            <button class="swagger-file-btn" data-url="test">
-              🧪 Test with Petstore API
-            </button>
-          </div>
-          <div class="swagger-debug">
-            <h5>Debug Info:</h5>
-            <p>Current URL: ${window.location.pathname}</p>
-            <p>Looking for files matching: swagger.json, openapi.yaml, etc.</p>
-            <p>Check console for detection details</p>
+          <div class="swagger-no-files">
+            <div class="swagger-no-files-message">
+              <h4>🔍 No Swagger/OpenAPI files found</h4>
+              <p>Hey! There are no Swagger or OpenAPI specification files in this repository.</p>
+              <p>To use this extension, navigate to a repository that contains files like:</p>
+              <ul>
+                <li><code>swagger.json</code> or <code>swagger.yaml</code></li>
+                <li><code>openapi.json</code> or <code>openapi.yaml</code></li>
+                <li><code>api-docs.json</code> or similar API specification files</li>
+              </ul>
+              <p><strong>Want to try it out?</strong> Click the example below:</p>
+            </div>
+            <div class="swagger-file-item">
+              <button class="swagger-file-btn swagger-example-btn" data-url="test">
+                🧪 Try Example: Pet Store API
+              </button>
+            </div>
           </div>
         `;
 
@@ -313,14 +318,14 @@ class SwaggerSidebar {
       </div>
       <div class="swagger-sidebar-content">
         <div class="swagger-file-list">
-          <h4>${swaggerFiles.length > 0 ? 'Available Files:' : 'No Files Found'}</h4>
+          ${swaggerFiles.length > 0 ? '<h4>Available Swagger/OpenAPI Files:</h4>' : ''}
           ${filesHtml}
         </div>
         <div id="swagger-ui-container" class="swagger-ui-container">
           <div class="swagger-placeholder">
             ${swaggerFiles.length > 0 
-              ? 'Select a Swagger file to view its documentation'
-              : 'Click the test button above to see a sample API'}
+              ? 'Select a Swagger file above to view its documentation'
+              : 'Click the example button above to see how Swagger documentation looks!'}
           </div>
         </div>
       </div>

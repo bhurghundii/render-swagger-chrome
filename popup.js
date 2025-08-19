@@ -4,61 +4,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   const statusText = document.getElementById('status-text');
   const toggleSidebarBtn = document.getElementById('toggle-sidebar');
   const refreshDetectionBtn = document.getElementById('refresh-detection');
-  const autoDetectToggle = document.getElementById('auto-detect');
-  const showButtonToggle = document.getElementById('show-button');
   const helpLink = document.getElementById('help-link');
 
-  // Load settings
-  await loadSettings();
-  
   // Check current tab status
   await checkCurrentTab();
 
   // Event listeners
   toggleSidebarBtn.addEventListener('click', toggleSidebar);
   refreshDetectionBtn.addEventListener('click', refreshDetection);
-  autoDetectToggle.addEventListener('change', saveSettings);
-  showButtonToggle.addEventListener('change', saveSettings);
   helpLink.addEventListener('click', openHelp);
-
-  async function loadSettings() {
-    try {
-      const settings = await chrome.storage.sync.get({
-        autoDetect: true,
-        showButton: true
-      });
-      
-      autoDetectToggle.checked = settings.autoDetect;
-      showButtonToggle.checked = settings.showButton;
-    } catch (error) {
-      console.error('Error loading settings:', error);
-    }
-  }
-
-  async function saveSettings() {
-    try {
-      await chrome.storage.sync.set({
-        autoDetect: autoDetectToggle.checked,
-        showButton: showButtonToggle.checked
-      });
-      
-      // Notify content script of settings change
-      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (tab && tab.url?.includes('github.com')) {
-        chrome.tabs.sendMessage(tab.id, {
-          action: 'settingsChanged',
-          settings: {
-            autoDetect: autoDetectToggle.checked,
-            showButton: showButtonToggle.checked
-          }
-        }).catch(() => {
-          // Ignore errors if content script is not loaded
-        });
-      }
-    } catch (error) {
-      console.error('Error saving settings:', error);
-    }
-  }
 
   async function checkCurrentTab() {
     try {

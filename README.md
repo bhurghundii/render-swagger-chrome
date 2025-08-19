@@ -8,8 +8,9 @@ A Chrome Extension that automatically detects and renders Swagger/OpenAPI docume
 - 📱 **Sidebar Interface**: Clean, responsive sidebar for viewing documentation
 - 📄 **Multiple Formats**: Supports JSON and YAML Swagger/OpenAPI files
 - ⚡ **Real-time Rendering**: Displays API endpoints, methods, and descriptions
-- 🎛️ **Customizable**: Toggle auto-detection and floating button visibility
+- 🎛️ **Integrated UI**: Button seamlessly integrates with GitHub's interface
 - 🔄 **Dynamic Updates**: Works with GitHub's SPA navigation
+- 💡 **Helpful Guidance**: Shows helpful messages when no Swagger files are found
 
 ## Supported File Patterns
 
@@ -33,11 +34,12 @@ The extension automatically detects files matching these patterns:
 
 ## Usage
 
-1. **Navigate to a GitHub repository** that contains Swagger/OpenAPI files
-2. **Look for the floating button** in the top-right corner showing "Swagger (X)" where X is the number of detected files
+1. **Navigate to a GitHub repository** 
+2. **Look for the "Swagger" button** in the repository header (next to other repository actions)
 3. **Click the button** to open the sidebar
-4. **Select a file** from the list to view its documentation
-5. **Use the extension popup** (click the extension icon) to:
+4. **If Swagger files are found**: Select a file from the list to view its documentation
+5. **If no Swagger files are found**: The sidebar will display a helpful message explaining what types of files to look for, plus an example you can try
+6. **Use the extension popup** (click the extension icon) to:
    - Toggle the sidebar
    - Refresh file detection
    - Adjust settings
