@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function openHelp(e) {
     e.preventDefault();
-    chrome.tabs.create({ url: 'https://github.com/your-username/swagger-extension#readme' });
+    chrome.tabs.create({ url: 'https://github.com/bhurghundii/GitHub-Swagger-Sidebar/blob/main/support-docs.md' });
     window.close();
   }
 });
